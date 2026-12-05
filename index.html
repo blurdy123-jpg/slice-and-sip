@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slice & Sip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="#" aria-label="Slice and Sip home">
+      <span class="brand-mark"><span></span></span>
+      <span>SLICE <b>&</b> SIP</span>
+    </a>
+    <div class="nav-links">
+      <a class="active" href="#menu">Menu</a>
+      <a href="#story">Our story</a>
+      <a href="#locations">Locations</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+      </button>
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+        <span>Cart</span>
+        <b id="cartCount">0</b>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="menu">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Fresh from the oven</p>
+        <h1>THE PERFECT<br><em>SLICE.</em></h1>
+        <p class="hero-sub">Hand-tossed pizza, thick shakes, and cold drinks — made fresh, served fast.</p>
+        <button class="primary-btn" id="orderBtn">Start an order <span>→</span></button>
+        <div class="rating">
+          <div class="faces">
+            <span>J</span><span>M</span><span>A</span>
+          </div>
+          <div><b>4.9</b> <span class="stars">★★★★★</span><small>2k+ happy eaters</small></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" id="heroVisual">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="ingredient basil b1">●</div>
+        <div class="ingredient tomato t1"></div>
+        <div class="ingredient pepper p1"></div>
+        <div class="ingredient basil b2">●</div>
+        <div class="hero-pizza" id="heroPizza" aria-label="Pepperoni pizza">
+          <div class="crust">
+            <div class="cheese">
+              <i class="pep p-1"></i><i class="pep p-2"></i><i class="pep p-3"></i><i class="pep p-4"></i>
+              <i class="pep p-5"></i><i class="pep p-6"></i><i class="pep p-7"></i><i class="pep p-8"></i>
+              <i class="pep p-9"></i><i class="leaf l-1"></i><i class="leaf l-2"></i><i class="leaf l-3"></i>
+            </div>
+          </div>
+        </div>
+        <div class="hero-shake">
+          <div class="glass">
+            <div class="shake-fill">
+              <span class="cream"></span>
+              <span class="cherry"></span>
+              <span class="straw"></span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-badge"><small>FROM</small><strong>$12</strong></div>
+      </div>
+    </section>
+
+    <section class="menu-section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span></span> Fan favorites</p>
+          <h2>WHAT ARE YOU <em>CRAVING?</em></h2>
+        </div>
+        <div class="filters" id="filters">
+          <button class="active" data-filter="all">All</button>
+          <button data-filter="pizza">Pizza</button>
+          <button data-filter="shake">Shakes</button>
+          <button data-filter="drink">Drinks</button>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="builder-section" id="builder">
+      <div class="builder-preview">
+        <div class="builder-orbit"></div>
+        <div class="builder-pizza" id="builderPizza">
+          <div class="builder-crust">
+            <div class="builder-cheese" id="builderCheese">
+              <span class="topping top-pepperoni" data-topping="pepperoni"></span>
+              <span class="topping top-pepperoni two" data-topping="pepperoni"></span>
+              <span class="topping top-pepperoni three" data-topping="pepperoni"></span>
+              <span class="topping top-mushroom" data-topping="mushroom"></span>
+              <span class="topping top-mushroom two" data-topping="mushroom"></span>
+              <span class="topping top-basil" data-topping="basil"></span>
+              <span class="topping top-basil two" data-topping="basil"></span>
+              <span class="topping top-olive" data-topping="olive"></span>
+              <span class="topping top-olive two" data-topping="olive"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="builder-controls">
+        <p class="eyebrow"><span></span> Build yours</p>
+        <h2>MAKE IT <em>YOURS.</em></h2>
+        <div class="control-group">
+          <label>Size</label>
+          <div class="option-row" id="sizeOptions">
+            <button data-size="small" data-price="-2">Small</button>
+            <button class="active" data-size="medium" data-price="0">Medium</button>
+            <button data-size="large" data-price="3">Large</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Sauce</label>
+          <div class="option-row" id="sauceOptions">
+            <button class="active" data-sauce="tomato">Tomato</button>
+            <button data-sauce="pesto">Pesto</button>
+            <button data-sauce="white">White sauce</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Toppings</label>
+          <div class="topping-grid" id="toppingOptions">
+            <button class="active" data-topping="pepperoni"><i class="sample pepperoni"></i>Pepperoni</button>
+            <button data-topping="mushroom"><i class="sample mushroom"></i>Mushroom</button>
+            <button data-topping="basil"><i class="sample basil"></i>Basil</button>
+            <button data-topping="olive"><i class="sample olive"></i>Olives</button>
+          </div>
+        </div>
+        <div class="builder-order">
+          <div><small>Your pizza</small><strong id="builderPrice">$12.00</strong></div>
+          <button class="primary-btn" id="addCustomPizza">Add to cart <span>→</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="search-panel" id="searchPanel">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+      <input id="searchInput" type="search" placeholder="Search pizza, shakes, drinks..." aria-label="Search menu">
+      <button id="closeSearch" aria-label="Close search">×</button>
+    </div>
+  </div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-head">
+      <h2>Your order</h2>
+      <button id="closeCart" aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="subtotal"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+      <button class="checkout-btn" id="checkoutBtn">Checkout <span>→</span></button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="toast" id="toast">Added to your order</div>
+  <script src="app.js"></script>
+</body>
+</html>
